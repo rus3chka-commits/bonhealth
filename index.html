@@ -15,7 +15,9 @@
   <meta property="og:image" content="images/og-cover.jpg">
   <meta name="twitter:card" content="summary_large_image">
 
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232B1B12'/%3E%3Ctext x='32' y='43' font-family='Arial' font-size='30' font-weight='600' text-anchor='middle' fill='%23C9A24B'%3EB%3C/text%3E%3C/svg%3E">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="images/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -47,6 +49,11 @@
   <symbol id="i-pin" viewBox="0 0 48 48"><path d="M24 43S10 30.5 10 20a14 14 0 0 1 28 0c0 10.5-14 23-14 23z"/><circle cx="24" cy="20" r="5"/></symbol>
   <symbol id="i-qr" viewBox="0 0 48 48"><rect x="6" y="6" width="14" height="14" rx="2"/><rect x="28" y="6" width="14" height="14" rx="2"/><rect x="6" y="28" width="14" height="14" rx="2"/><path d="M28 28h6v6h-6zM40 28v1M34 40h8M40 34v8"/></symbol>
   <symbol id="i-gift" viewBox="0 0 48 48"><rect x="6" y="16" width="36" height="10" rx="1"/><path d="M10 26v16h28V26M24 16v26M24 16s-3-10-8-9-2 9 8 9zM24 16s3-10 8-9 2 9-8 9z"/></symbol>
+  <symbol id="logo-mark" viewBox="98 84 1044 1064">
+    <ellipse cx="620" cy="615" rx="497" ry="518" fill="none" stroke="currentColor" stroke-width="28"/>
+    <path fill="currentColor" stroke="none" fill-rule="evenodd" d="M260 476H465C530 476 577 516 577 572C577 620 545 655 492 668C555 680 596 720 596 775C596 845 540 892 455 892H260Z M323 505V659H437C485 659 515 625 515 578C515 535 485 505 440 505Z M323 682V862H440C495 862 531 825 531 770C531 718 495 682 440 682Z"/>
+    <path fill="currentColor" stroke="none" d="M632 346H696V524C735 495 765 495 805 518C840 538 865 535 897 514V346H960V745H897V553C860 580 830 582 790 558C752 535 725 535 696 557V745H632Z"/>
+  </symbol>
   <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
   <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
@@ -65,7 +72,9 @@
       <a class="social" href="https://instagram.com/bonhealth" target="_blank" rel="noopener" aria-label="Instagram"><svg class="i"><use href="#i-insta"/></svg></a>
     </div>
 
-    <a class="logo" href="#top" aria-label="BonHealth — на главную">Bon<span>Health</span></a>
+    <a class="logo" href="#top" aria-label="BonHealth — на главную">
+      <svg class="logo__mark" aria-hidden="true"><use href="#logo-mark"/></svg>
+    </a>
 
     <div class="header__right">
       <a class="btn btn--line btn--sm header__cta" href="https://wa.me/996506061061" target="_blank" rel="noopener" data-wa="Здравствуйте! Хочу проконсультироваться по маслам BonHealth.">Связаться с нами</a>
@@ -107,10 +116,24 @@
       </div>
     </div>
 
-    <!-- ФОТО: images/hero.jpg (вертикальное, ~1200×1500) -->
-    <figure class="frame frame--hero">
-      <img src="images/hero.jpg" alt="Натуральные масла BonHealth" width="1200" height="1500" fetchpriority="high" onerror="this.remove()">
-      <figcaption class="frame__hint">Фото продукции</figcaption>
+    <!-- СЛАЙДЕР: фото листаются сами, свайпом/перетаскиванием и стрелками.
+         Чтобы добавить/убрать/переставить фото — меняйте блоки slider__slide. -->
+    <figure class="frame frame--hero slider" id="hero-slider" aria-roledescription="карусель" aria-label="Фото продукции BonHealth">
+      <div class="slider__viewport">
+        <div class="slider__track">
+          <div class="slider__slide"><img src="images/hero.jpg" alt="Линейка масел BonHealth" width="1122" height="1402" fetchpriority="high" draggable="false"></div>
+          <div class="slider__slide"><img src="images/ritual-1.jpg" alt="Нанесение масла BonHealth для лица и шеи" width="1122" height="1402" loading="lazy" draggable="false"></div>
+          <div class="slider__slide"><img src="images/hero-flowers.jpg" alt="Масла BonHealth для волос, для лица и шеи и массажное масло" width="1448" height="1086" loading="lazy" draggable="false"></div>
+          <div class="slider__slide"><img src="images/oil-face-2.jpg" alt="Масло BonHealth для лица и шеи" width="1122" height="1402" loading="lazy" draggable="false"></div>
+          <div class="slider__slide"><img src="images/oil-massage-2.jpg" alt="Массажное масло BonHealth для суставов и мышц" width="662" height="828" loading="lazy" draggable="false"></div>
+          <div class="slider__slide"><img src="images/ritual-2.jpg" alt="Флаконы масла BonHealth для лица и шеи" width="1122" height="1402" loading="lazy" draggable="false"></div>
+          <div class="slider__slide"><img src="images/oil-hair.jpg" alt="Масло BonHealth для волос" width="900" height="900" loading="lazy" draggable="false"></div>
+          <div class="slider__slide"><img src="images/oil-face.jpg" alt="Масло BonHealth для лица и шеи, 30 мл" width="900" height="900" loading="lazy" draggable="false"></div>
+        </div>
+      </div>
+      <button class="slider__arrow slider__arrow--prev" type="button" aria-label="Предыдущее фото"><svg class="i"><use href="#i-arrow"/></svg></button>
+      <button class="slider__arrow slider__arrow--next" type="button" aria-label="Следующее фото"><svg class="i"><use href="#i-arrow"/></svg></button>
+      <div class="slider__dots" role="group" aria-label="Выбор фото"></div>
     </figure>
   </div>
 
@@ -175,8 +198,8 @@
         <h3 class="product__name">Масло для волос</h3>
         <p class="product__meta">30 мл · Чачка кам көрүү майы</p>
         <ul class="dashes">
-          <li>Укрепляет корни и поддерживает рост</li>
-          <li>Мягкость и естественный блеск</li>
+          <li>Восстановление и поддержка роста</li>
+          <li>Мягкость, эластичность и блеск</li>
           <li>14 активных компонентов</li>
         </ul>
         <div class="product__price"><b>1300 сом</b><span>1500 сом с доставкой</span></div>
@@ -223,6 +246,24 @@
   </div>
 </section>
 
+<!-- ================= РИТУАЛ (мозаика, как «Мы рассказываем» на референсе) ================= -->
+<section class="ritual" aria-labelledby="ritual-title">
+  <div class="container ritual__grid">
+    <div class="ritual__tile reveal">
+      <p class="label label--gold">Ритуал BonHealth</p>
+      <h2 id="ritual-title">Несколько капель — и&nbsp;кожа сияет</h2>
+      <p>Вечерний ритуал с маслом для лица и шеи: очистите кожу, нанесите пару капель и подарите себе минуту заботы.</p>
+      <a class="btn btn--light" href="#products">Подробнее о маслах</a>
+    </div>
+    <figure class="frame ritual__img reveal">
+      <img src="images/ritual-1.jpg" alt="Нанесение масла BonHealth для лица и шеи" loading="lazy" width="1122" height="1402" onerror="this.remove()">
+    </figure>
+    <figure class="frame ritual__img reveal">
+      <img src="images/ritual-2.jpg" alt="Флаконы масла BonHealth для лица и шеи" loading="lazy" width="1122" height="1402" onerror="this.remove()">
+    </figure>
+  </div>
+</section>
+
 <!-- ================= 4. О ТОВАРАХ ================= -->
 <section class="section" id="products" aria-labelledby="products-title">
   <div class="container">
@@ -242,10 +283,12 @@
         <p class="label">01 · 30 мл</p>
         <h3>Масло для волос</h3>
         <p class="story__kg">Чачка кам көрүү майы</p>
-        <p class="story__lead">Для восстановления, укрепления и роста волос. 14 активных компонентов: витамины, аминокислоты, кератин, растительные и ароматические масла и натуральный конский жир. Для ослабленных, сухих, ломких и повреждённых волос.</p>
+        <p class="story__lead">Для восстановления, укрепления и роста волос. 14 активных компонентов для комплексного ухода за волосами и кожей головы: витамины, аминокислоты, кератин, растительные и ароматические масла и натуральный конский жир.</p>
+        <p>Формула создана для ослабленных, сухих, ломких и повреждённых волос. Помогает поддерживать здоровье кожи головы, улучшает внешний вид волос, сохраняет их мягкость, эластичность и естественный блеск.</p>
         <dl class="kv">
           <div><dt>Курс</dt><dd>1,5 месяца</dd></div>
           <div><dt>Результат</dt><dd>примерно через 3 недели</dd></div>
+          <div><dt>Производитель</dt><dd>компания «БонХелс», Кыргызстан</dd></div>
         </dl>
         <div class="tabs" data-tabs>
           <div class="tabs__list" role="tablist" aria-label="Масло для волос">
@@ -255,26 +298,38 @@
           </div>
           <div class="tabs__panel" role="tabpanel" id="p-h1" aria-labelledby="t-h1">
             <ul class="dashes">
-              <li>Укрепляет корни и поддерживает рост новых волос</li>
-              <li>Улучшает кровообращение кожи головы</li>
-              <li>Уход за кожей головы при перхоти, зуде и жирности</li>
-              <li>Уменьшает ломкость, сухость и секущиеся кончики</li>
-              <li>Защищает от солнца, фена и утюжка</li>
-              <li>Придаёт мягкость и естественный блеск</li>
+              <li>Уход за ослабленными и повреждёнными волосами</li>
+              <li>Поддержка здорового роста волос</li>
+              <li>Уход за кожей головы</li>
+              <li>Помощь в уменьшении ломкости и сухости</li>
+              <li>Питание и смягчение волос</li>
+              <li>Гладкость и эластичность</li>
+              <li>Ухоженный внешний вид волос</li>
+              <li>Естественный блеск</li>
+              <li>Уход за сухими кончиками</li>
             </ul>
           </div>
           <div class="tabs__panel" role="tabpanel" id="p-h2" aria-labelledby="t-h2" hidden>
-            <ul class="dashes">
-              <li>Эфирное масло чайного дерева — чистота кожи головы</li>
-              <li>Витамин A, витамин E, аргинин</li>
-              <li>Кератин — гладкость и блеск</li>
-              <li>Розмарин, кедр, лаванда, камфора — свежесть и лёгкое тепло</li>
-              <li>Петитгрейн, пихта, герань, иланг-иланг</li>
-              <li>Конский жир — питает и смягчает</li>
+            <ul class="dashes comp">
+              <li><b>Эфирное масло чайного дерева</b> — поддерживает чистоту кожи головы, мягко очищает.</li>
+              <li><b>Витамин А</b> — поддерживает здоровье кожи головы и естественное обновление клеток.</li>
+              <li><b>Витамин Е</b> — мощный антиоксидант, защищает волосы от свободных радикалов и внешних факторов.</li>
+              <li><b>Кератин</b> — восстанавливает повреждённую поверхность волоса, уменьшает ломкость, дарит гладкость, эластичность и блеск.</li>
+              <li><b>Аргинин</b> — аминокислота, участвует в обменных процессах, поддерживает здоровье волос и кожи головы.</li>
+              <li><b>Розмарин</b> — популярный компонент для ухода за кожей головы и поддержки роста волос.</li>
+              <li><b>Кедр</b> — ухаживает за кожей головы, дополняет формулу растительными ароматическими компонентами.</li>
+              <li><b>Камфора</b> — дарит ощущение свежести и лёгкого тепла.</li>
+              <li><b>Лаванда</b> — ухаживает за кожей головы и придаёт средству приятный аромат.</li>
+              <li><b>Петитгрейн</b> — эфирное масло с освежающим ароматом, дополняет ароматическую композицию.</li>
+              <li><b>Иланг-иланг</b> — дарит волосам мягкость и красивый внешний вид.</li>
+              <li><b>Пихта</b> — хвойный компонент, придаёт свежесть и приятный аромат.</li>
+              <li><b>Конский жир</b> — богат жировыми компонентами, смягчает волосы, питает сухие пряди и облегчает расчёсывание.</li>
+              <li><b>Герань</b> — эфирное масло для косметического ухода, дополняет формулу и аромат.</li>
             </ul>
           </div>
           <div class="tabs__panel" role="tabpanel" id="p-h3" aria-labelledby="t-h3" hidden>
-            <p>За 10–15 минут до каждого мытья головы массажными движениями втирайте масло в кожу головы. Курс — 1,5 месяца. Результат обычно виден примерно через 3 недели регулярного применения.</p>
+            <p>Нанесите небольшое количество масла на кожу головы и распределите массажными движениями. Оставьте на 30–60 минут, затем тщательно смойте шампунем.</p>
+            <p>Курс — 1,5 месяца. Результат обычно виден примерно через 3 недели регулярного применения.</p>
           </div>
         </div>
         <a class="btn btn--line" href="https://wa.me/996506061061" target="_blank" rel="noopener" data-wa-product="Масло для волос, 30 мл">Заказать · 1300 сом</a>
@@ -524,7 +579,7 @@
       </div>
       <div class="faq__item">
         <h3><button class="faq__q" aria-expanded="false" aria-controls="faq-2">Как правильно применять?<svg class="i"><use href="#i-plus"/></svg></button></h3>
-        <div class="faq__a" id="faq-2"><div><p><b>Для волос:</b> за 10–15 минут до каждого мытья головы втирайте в кожу головы массажными движениями. Курс 1,5 месяца.<br><b>Для лица и шеи:</b> очистите и увлажните кожу, перед сном нанесите несколько капель. Курс 6 месяцев.<br><b>Массажное:</b> нанесите на область суставов, спины или мышц и втирайте до впитывания. Массаж тела — курс 5 раз, локально — месяц ежедневно.</p></div></div>
+        <div class="faq__a" id="faq-2"><div><p><b>Для волос:</b> нанесите небольшое количество на кожу головы, распределите массажными движениями, оставьте на 30–60 минут и смойте шампунем. Курс 1,5 месяца.<br><b>Для лица и шеи:</b> очистите и увлажните кожу, перед сном нанесите несколько капель. Курс 6 месяцев.<br><b>Массажное:</b> нанесите на область суставов, спины или мышц и втирайте до впитывания. Массаж тела — курс 5 раз, локально — месяц ежедневно.</p></div></div>
       </div>
       <div class="faq__item">
         <h3><button class="faq__q" aria-expanded="false" aria-controls="faq-3">Через сколько виден результат?<svg class="i"><use href="#i-plus"/></svg></button></h3>
@@ -586,7 +641,9 @@
     </div>
 
     <div class="footer__bottom">
-      <a class="logo logo--light" href="#top" aria-label="BonHealth — наверх">Bon<span>Health</span></a>
+      <a class="logo logo--light" href="#top" aria-label="BonHealth — наверх">
+        <svg class="logo__mark" aria-hidden="true"><use href="#logo-mark"/></svg>
+      </a>
       <p>© <span id="year">2026</span> ОсОО «БонХелс», Кыргызская Республика</p>
       <a class="footer__up" href="#top">Наверх <svg class="i"><use href="#i-up"/></svg></a>
     </div>
@@ -596,7 +653,7 @@
 <!-- ================= ЧАТ-ЗАЯВКА → WhatsApp ================= -->
 <div class="chat" id="chat" role="dialog" aria-labelledby="chat-title">
   <div class="chat__head">
-    <span class="chat__avatar" aria-hidden="true">B</span>
+    <svg class="chat__avatar" aria-hidden="true"><use href="#logo-mark"/></svg>
     <div class="chat__who">
       <p class="chat__title" id="chat-title">BonHealth</p>
       <p class="chat__status"><i></i>Менеджеры на связи</p>
@@ -604,7 +661,8 @@
     <button class="chat__close" type="button" aria-label="Закрыть чат"><svg class="i"><use href="#i-close"/></svg></button>
   </div>
   <div class="chat__body">
-    <div class="chat__bubble">Здравствуйте! 👋 Оставьте заявку — менеджер ответит вам в WhatsApp и поможет с выбором масла.</div>
+    <div class="chat__typing" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="chat__bubble"><strong>Здравствуйте! 👋 Чем мы можем вам помочь?</strong><br>Напишите вопрос — менеджер ответит вам в WhatsApp и поможет с выбором масла.</div>
     <form class="chat__form" id="chat-form" novalidate>
       <label>Ваше имя
         <input type="text" name="name" autocomplete="name" required placeholder="Например, Айгуль">
@@ -631,13 +689,17 @@
 </div>
 
 <div class="chat-teaser" id="chat-teaser">
-  <button class="chat-teaser__text" type="button">Есть вопрос? Напишите нам 💬</button>
+  <button class="chat-teaser__text" type="button">
+    <svg class="chat-teaser__avatar" aria-hidden="true"><use href="#logo-mark"/></svg>
+    <span class="chat-teaser__msg"><b>BonHealth</b><span>Чем мы можем вам помочь?</span></span>
+  </button>
   <button class="chat-teaser__x" type="button" aria-label="Скрыть подсказку"><svg class="i"><use href="#i-close"/></svg></button>
 </div>
 
 <button class="wa-float" id="chat-toggle" type="button" aria-label="Открыть чат" aria-expanded="false" aria-controls="chat">
   <svg class="i wa-float__wa"><use href="#i-wa"/></svg>
   <svg class="i wa-float__x"><use href="#i-close"/></svg>
+  <span class="wa-float__badge" aria-hidden="true">1</span>
 </button>
 
 <script src="script.js" defer></script>
